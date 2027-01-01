@@ -4,13 +4,13 @@ A travel assistant for people planning trips in Pakistan. This repository contai
 
 ## My contribution
 
-I built three components in a separate research notebook.
+I built three components in a research notebook. [Read the annotated Python excerpts](notebooks/SafarNama-reference.ipynb) to see how I generated training examples, indexed travel records and routed questions. The notebook is a read-only reference.
 
 - **Query routing.** A rule-based router selects pretrained Gemma 2 2B IT for short factual questions and Qwen2.5-7B-Instruct for longer requests or itinerary planning. For example, a request mentioning “3 days” goes to Qwen.
 - **Fine-tuning.** I built a LoRA fine-tuning workflow for Qwen2.5-7B-Instruct with 4-bit model loading. The data preparation step generated 4,091 training examples.
 - **Travel search.** I used all-MiniLM-L6-v2 embeddings and FAISS to index 853 destinations and 3,192 hotels. I tested retrieval separately. The final notebook chat loop did not pass the retrieved records into the model prompt.
 
-For our presentation, we used a separate Llama backend hosted through Groq and connected the frontend via ngrok. The research notebook, model weights and presentation backend are outside this repository.
+For our presentation, we used a separate Llama backend hosted through Groq and connected the frontend via ngrok. The original training environment, model weights and presentation backend are outside this repository.
 
 ## Explore the web app
 
