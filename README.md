@@ -2,15 +2,16 @@
 
 A travel assistant for people planning trips in Pakistan. This repository contains the React web interface and a FastAPI chat example from our three-person final-year project at FAST-NUCES.
 
-## My contribution
+## What I built
 
-I built three components in a research notebook. [Read the annotated Python excerpts](notebooks/SafarNama-reference.ipynb) to see how I generated training examples, indexed travel records and routed questions. The notebook is a read-only reference.
+- **Model fine-tuning.** I generated 4,091 training examples from travel data our team collected and fine-tuned Qwen2.5-7B-Instruct with LoRA and 4-bit model loading. I saved the trained adapters for reuse and set up Gemma 2 2B IT for inference on simpler questions.
+- **Retrieval for RAG.** I embedded 853 destinations and 3,192 hotels with all-MiniLM-L6-v2 and built separate FAISS indexes. My context builder retrieves up to five destinations and three hotels for a query. I tested retrieval separately from the final notebook chat loop, which generates answers without the retrieved context.
+- **Frontend and backend integration.** I connected the [React chat interface](src/pages/Chat.tsx) to our presentation backend through ngrok. We used a Llama model served by Groq for the presentation because the local models gave inconsistent answers in our tests.
+- **Query routing.** I wrote the rules that choose between Gemma and Qwen in the research prototype. “Where is Hunza?” goes to Gemma, while “Plan 3 days in Hunza” goes to Qwen.
 
-- **Query routing.** A rule-based router selects pretrained Gemma 2 2B IT for short factual questions and Qwen2.5-7B-Instruct for longer requests or itinerary planning. For example, a request mentioning “3 days” goes to Qwen.
-- **Fine-tuning.** I built a LoRA fine-tuning workflow for Qwen2.5-7B-Instruct with 4-bit model loading. The data preparation step generated 4,091 training examples.
-- **Travel search.** I used all-MiniLM-L6-v2 embeddings and FAISS to index 853 destinations and 3,192 hotels. I tested retrieval separately. The final notebook chat loop did not pass the retrieved records into the model prompt.
+[Explore the research notebook](notebooks/SafarNama-reference.ipynb) for the data preparation, retrieval, training, and routing code. [Try the interactive router](https://huzaifa-azam.github.io/#work) to see how a question selects a model. The demo runs in your browser with both models offline.
 
-For our presentation, we used a separate Llama backend hosted through Groq and connected the frontend via ngrok. The original training environment, model weights and presentation backend are outside this repository.
+The repository includes selected notebook excerpts and a sample FastAPI service. The model weights, private datasets, and presentation backend are outside this repository.
 
 ## Explore the web app
 
